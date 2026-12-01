@@ -4,8 +4,8 @@
 	<!-- Startup Applications -->
 	<!-- JWM runs these with /bin/sh -c; "exec:" is only special for
 		config includes, not for startup/restart commands. -->
-	<StartupCommand>$HOME/.local/bin/jwm-autostart.sh</StartupCommand>
-	<RestartCommand>$HOME/.local/bin/jwm-autostart.sh</RestartCommand>
+	<StartupCommand>$HOME/bin/jwm-autostart.sh</StartupCommand>
+	<RestartCommand>$HOME/bin/jwm-autostart.sh</RestartCommand>
 
 	<!-- Desktop menu: JWM controls first, then the XDG applications menu.
 		xdgmenumaker works on both Arch and Debian, but its output contains a
@@ -16,9 +16,10 @@
 		<Include>exec: xdgmenumaker -n -i -f jwm | sed 's/\x26amp;/\x26/g; s/\x26/\x26amp;/g'</Include>
 		<Separator/>
 		<Program label="Run...">exec:rofi -combi-modi window,drun,ssh -show combi -show-icons</Program>
+		<Program label="Theme...">~/bin/theme-selector.sh</Program>
 		<Separator/>
 		<Menu label="Shut Down...">
-			<Program label="Lock Screen">lock-screen.sh</Program>
+			<Program label="Lock Screen">~/bin/lock-screen.sh</Program>
 			<Separator/>
 			<Program label="Restart JWM">jwm -restart</Program>
 			<Program label="Exit JWM">jwm -exit</Program>
@@ -49,15 +50,12 @@
 		<TrayButton label="_">showdesktop</TrayButton>
 	</Tray>
 
-	<!-- Visual styles: Windows 9x theme.
-	Swap this single Include to switch themes (see README). -->
-	<Include>$HOME/.config/jwm/themes/win9x.xml</Include>
+	<!-- Visual styles: theme-selector.sh rewrites the included file with the
+	     chosen theme and its matching icon path (see README). -->
+	<Include>$HOME/.config/jwm/theme.xml</Include>
 
-	<!-- Paths where icons can be found. Theme icons come first;
-	     xp stays as a fallback for anything missing. -->
-	<IconPath>
-		$HOME/.config/jwm/icons/win9x
-	</IconPath>
+	<!-- Fallback icon paths. The active theme's icon folder comes first from
+	     theme.xml above; xp stays as a fallback for anything missing. -->
 	<IconPath>
 		$HOME/.config/jwm/icons/xp
 	</IconPath>
@@ -135,11 +133,14 @@
 	<Key mask="4" key="Return">exec:qterminal</Key>
 	<Key mask="4" key="r">exec:rofi -combi-modi window,drun,ssh -show combi -show-icons</Key>
 
+	<!-- Theme picker with rofi -->
+	<Key mask="4" key="t">exec:~/bin/theme-selector.sh</Key>
+
 	<!-- Wallpaper picker with rofi -->
-	<Key mask="4" key="w">exec:set-wallpaper.sh</Key>
+	<Key mask="4" key="w">exec:~/bin/set-wallpaper.sh</Key>
 
 	<!-- Lock screen -->
-	<Key mask="4" key="l">exec:lock-screen.sh</Key>
+	<Key mask="4" key="l">exec:~/bin/lock-screen.sh</Key>
 
 	<!-- Brightness keys need brightnessctl + video group (see notes):-->
 	<Key key="XF86MonBrightnessUp">exec:brightnessctl set 5%+</Key>
@@ -161,8 +162,8 @@
 
 	<!-- Other tools shortcuts -->
 	<Key mask="4" key="e">exec:thunar</Key>
-	<Key mask="4S" key="s">exec:screenshot-tool.sh -s</Key>
-	<Key key="Print">exec:screenshot-tool.sh -f</Key>
+	<Key mask="4S" key="s">exec:~/bin/screenshot-tool.sh -s</Key>
+	<Key key="Print">exec:~/bin/screenshot-tool.sh -f</Key>
 
 	<Key mask="A" key="Tab">nextstacked</Key>
 	<Key mask="A" key="F4">close</Key>

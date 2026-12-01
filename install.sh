@@ -15,16 +15,22 @@ mkdir -p -- \
 	"$HOME/.config/jwm/themes" \
 	"$HOME/.config/jwm/icons/xp" \
 	"$HOME/.config/rofi" \
-	"$HOME/.local/bin" \
+	"$HOME/bin" \
 	"$HOME/Pictures/Screenshots"
 
 cp -f -- "$repo/jwmrc" "$HOME/.jwmrc"
 cp -f -- "$repo/themes/"*.xml "$HOME/.config/jwm/themes/"
+# The selector owns this file, so only create it on first install; re-running
+# install.sh must not reset a theme the user picked.
+if [[ ! -e "$HOME/.config/jwm/theme.xml" ]]; then
+	cp -f -- "$repo/extras/theme-default.xml" "$HOME/.config/jwm/theme.xml"
+fi
 # Copy every icon set (one folder per theme) plus the shared SVG sources.
 cp -Rf -- "$repo/icons/." "$HOME/.config/jwm/icons/"
 cp -f -- "$repo/assets/wallpaper.jpg" "$HOME/.config/jwm/wallpaper.jpg"
-install -m 755 -- "$repo/extras/jwm-autostart.sh" "$HOME/.local/bin/jwm-autostart.sh"
-install -m 755 -- "$repo/extras/screenshot-tool.sh" "$HOME/.local/bin/screenshot-tool.sh"
+install -m 755 -- "$repo/extras/jwm-autostart.sh" "$HOME/bin/jwm-autostart.sh"
+install -m 755 -- "$repo/extras/screenshot-tool.sh" "$HOME/bin/screenshot-tool.sh"
+install -m 755 -- "$repo/extras/theme-selector.sh" "$HOME/bin/theme-selector.sh"
 cp -f -- "$repo/extras/rofi-config.rasi" "$HOME/.config/rofi/config.rasi"
 
 echo "Validating configuration..."

@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<JWM>
+
+	<!-- Porcelain: a clean light theme with a little depth.
+	     Porcelain-white chrome, a calm blue accent on focused windows and
+	     selections, soft vertical gradients (semicolon in JWM color pairs),
+	     rounded 5px window corners, and warm ivory tooltips. Title buttons
+	     live in ~/.config/jwm/icons/porcelain/ (SVG sources in src/). -->
+
+	<TitleButtonOrder>wtimx</TitleButtonOrder>
+
+	<!-- Resolved through the IconPath added in jwmrc. -->
+	<ButtonMenu>menu.png</ButtonMenu>
+	<ButtonMenuFocus>menu-focus.png</ButtonMenuFocus>
+	<ButtonMin>min.png</ButtonMin>
+	<ButtonMinFocus>min-focus.png</ButtonMinFocus>
+	<ButtonMax>max.png</ButtonMax>
+	<ButtonMaxFocus>max-focus.png</ButtonMaxFocus>
+	<ButtonMaxActive>restore.png</ButtonMaxActive>
+	<ButtonMaxActiveFocus>restore-focus.png</ButtonMaxActiveFocus>
+	<ButtonClose>close.png</ButtonClose>
+	<ButtonCloseFocus>close-focus.png</ButtonCloseFocus>
+	<DefaultIcon>menu.png</DefaultIcon>
+
+	<WindowStyle decorations="flat">
+		<Font align="left">Liberation Sans-10:bold</Font>
+		<Width>3</Width>
+		<Height>26</Height>
+		<Corner>5</Corner>
+		<Foreground>#5a6672</Foreground>
+		<!-- Vertical gradient: pale porcelain at the top, cool gray below. -->
+		<Background>#fbfcfd;#e6ecf1</Background>
+		<Outline>#bcc7d1</Outline>
+		<Opacity>1.0</Opacity>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#4a7baa;#32628e</Background>
+			<Outline>#264d73</Outline>
+			<Opacity>1.0</Opacity>
+		</Active>
+	</WindowStyle>
+
+	<TrayStyle decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#33414d</Foreground>
+		<Background>#f8fafc;#e3e9ef</Background>
+		<Outline>#b7c2cc</Outline>
+		<Opacity>1.0</Opacity>
+	</TrayStyle>
+
+	<!-- Slightly raised buttons; the active state flips the gradient to
+	     read as pressed without going full bevel. -->
+	<TrayButtonStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#33414d</Foreground>
+		<Background>#ffffff;#dfe7ee</Background>
+		<Outline>#a9b6c2</Outline>
+		<Active>
+			<Foreground>#22303d</Foreground>
+			<Background>#d2dde6;#eef3f7</Background>
+			<Outline>#8d9dab</Outline>
+		</Active>
+	</TrayButtonStyle>
+
+	<ClockStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#33414d</Foreground>
+		<Background>#f8fafc;#e3e9ef</Background>
+	</ClockStyle>
+
+	<TaskListStyle list="desktop" group="true" decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#3b4854</Foreground>
+		<Background>#ffffff;#e6ecf1</Background>
+		<Outline>#b7c2cc</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#4a7baa;#32628e</Background>
+			<Outline>#264d73</Outline>
+		</Active>
+		<Minimized>
+			<Foreground>#6b7885</Foreground>
+			<Background>#e0e7ed</Background>
+			<Outline>#c4ced7</Outline>
+		</Minimized>
+	</TaskListStyle>
+
+	<PagerStyle>
+		<Font>Liberation Sans-8</Font>
+		<Foreground>#8a96a3</Foreground>
+		<Background>#e4eaef</Background>
+		<Outline>#b7c2cc</Outline>
+		<Text>#56636f</Text>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#4a7baa;#32628e</Background>
+		</Active>
+	</PagerStyle>
+
+	<MenuStyle decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#2f3c48</Foreground>
+		<Background>#fbfcfd</Background>
+		<Outline>#c5ced7</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#4a7baa;#32628e</Background>
+		</Active>
+		<Opacity>1.0</Opacity>
+	</MenuStyle>
+
+	<!-- Warm ivory tooltips keep the theme from feeling clinical. -->
+	<PopupStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#3a3b30</Foreground>
+		<Background>#fffdf2</Background>
+		<Outline>#d8cfae</Outline>
+	</PopupStyle>
+
+</JWM>

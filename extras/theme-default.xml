@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<JWM>
+	<!-- Default theme for fresh installs. theme-selector.sh rewrites this
+	     file when you pick a theme; install.sh only creates it if missing. -->
+	<Include>$HOME/.config/jwm/themes/win9x.xml</Include>
+	<IconPath>
+		$HOME/.config/jwm/icons/win9x
+	</IconPath>
+</JWM>

@@ -10,10 +10,12 @@ it works for any user without editing after cloning.
 |---|---|
 | `jwmrc` | `~/.jwmrc` |
 | `themes/*.xml` | `~/.config/jwm/themes/` |
-| `icons/monolith/`, `icons/xp/`, `icons/win9x/` (PNG + SVG sources) | `~/.config/jwm/icons/` |
+| `icons/monolith/`, `icons/porcelain/`, `icons/xp/`, `icons/win9x/` (PNG + SVG sources) | `~/.config/jwm/icons/` |
 | `assets/wallpaper.jpg` | `~/.config/jwm/wallpaper.jpg` |
 | `extras/jwm-autostart.sh` | `~/.local/bin/jwm-autostart.sh` |
 | `extras/screenshot-tool.sh` | `~/.local/bin/screenshot-tool.sh` |
+| `extras/theme-selector.sh` | `~/.local/bin/theme-selector.sh` |
+| `extras/theme-default.xml` | `~/.config/jwm/theme.xml` (only if missing) |
 | `extras/rofi-config.rasi` | `~/.config/rofi/config.rasi` |
 | `extras/volumeicon` | legacy reference (not installed by default) |
 
@@ -69,7 +71,7 @@ cd ~/jwm-config && git pull && ./install.sh && jwm -restart
 
 ## Themes
 
-Three themes ship with this config:
+Four themes ship with this config:
 
 - `win9x.xml` (default): Windows 9x look — silver `#c0c0c0` chrome, beveled
   "motif" edges, a deep-purple-to-orchid active title bar (`#2d005c:#8e44ad`),
@@ -80,15 +82,24 @@ Three themes ship with this config:
   `themes/win9x.xml` from `#2d005c:#8e44ad` to `#2d005c`.
 - `monolith.xml`: pure grayscale, flat surfaces, hairline borders, a compact
   title bar, and transparent thin-line buttons (`icons/monolith/`).
+- `porcelain.xml`: clean light theme with porcelain-white chrome, a calm blue
+  gradient on focused title bars and selections, rounded 5px window corners,
+  gently raised tray/task buttons, and warm ivory tooltips (`icons/porcelain/`).
 - `neutral-dark.xml`: slightly warmer blue-gray neutrals with shaded,
   glass-like buttons (`icons/xp/`).
 
-All three include the same style blocks, so swapping themes only needs two lines
-in `jwmrc`: the `<Include>` path and the first `<IconPath>` (point it at the
-matching icon folder). Then run `./install.sh && jwm -restart`. The Win9x theme
-shares one icon file per button for focused and unfocused windows, since Win9x
-buttons look the same in both states. To edit the icons, change the SVGs in the
-theme's `src/` folder and re-render, for example from `icons/win9x/`:
+Press `Super+t` (or Start → Theme...) to pick a theme with rofi. The selector
+writes both the theme include and its matching icon path to
+`~/.config/jwm/theme.xml`, validates the config with `jwm -p`, and restarts JWM.
+`install.sh` only creates that file on first install, so your choice survives
+updates. To switch back to the default, delete `~/.config/jwm/theme.xml` and run
+`./install.sh`. `neutral-dark` uses the `xp` icon folder; any other theme uses
+the folder with the same name.
+
+The Win9x theme shares one icon file per button for focused and unfocused
+windows, since Win9x buttons look the same in both states. To edit the icons,
+change the SVGs in the theme's `src/` folder and re-render, for example from
+`icons/win9x/`:
 
 ```sh
 rsvg-convert -w 18 -h 18 src/<name>.svg -o <name>.png
@@ -103,8 +114,9 @@ replace `Liberation Sans-8` with `MS Sans Serif-8` in the theme file.
 
 - Super/Windows key is the main modifier. `Super+1`/`Super+2` switch desktops,
   `Super+Left`/`Right` snap windows to screen halves, `Super+r` opens rofi,
-  `Super+l` locks the screen (same action is in the JWM root menu). Locking
-  needs `~/.local/bin/lock-screen.sh` plus `i3lock`, ImageMagick, and `xrandr`.
+  `Super+t` picks a theme, `Super+l` locks the screen (same action is in the JWM
+  root menu). Locking needs `~/.local/bin/lock-screen.sh` plus `i3lock`,
+  ImageMagick, and `xrandr`.
 - Volume/mute/mic-mute media keys are bound in JWM via `wpctl` (PipeWire/
   WirePlumber), which works well with `pasystray`.
 - Media play/pause/next/previous keys use `playerctl` (optional dependency).
@@ -114,5 +126,5 @@ replace `Liberation Sans-8` with `MS Sans Serif-8` in the theme file.
   with `pgrep` guards to avoid duplicates on JWM restart.
 - Global window options include `tiled` and `aerosnap`; adjust the `Group`
   section in `jwmrc` if specific apps need different behavior.
-- To try another theme, see the Themes section above; `install.sh` copies every
-  theme and icon folder, so no manual file placement is needed.
+- `install.sh` copies every theme and icon folder, so adding your own theme XML
+  to `themes/` makes it show up in the rofi picker after re-installing.
