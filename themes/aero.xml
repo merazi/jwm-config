@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<JWM>
+
+	<!-- Aero: a Windows 7-inspired glass theme for JWM.
+	     Glossy blue title bars, capsule-style title buttons, a dark glass
+	     taskbar, and a light Aero start menu. JWM cannot blur or truly
+	     translucate windows, so the glass effect is built from gradients,
+	     bright edge outlines, and highlight lines. Title buttons and the
+	     Start orb live in ~/.config/jwm/icons/aero/ (SVG sources in src/). -->
+
+	<TitleButtonOrder>wtimx</TitleButtonOrder>
+
+	<!-- Resolved through the IconPath added in jwmrc. -->
+	<ButtonMenu>menu.png</ButtonMenu>
+	<ButtonMenuFocus>menu-focus.png</ButtonMenuFocus>
+	<ButtonMin>min.png</ButtonMin>
+	<ButtonMinFocus>min-focus.png</ButtonMinFocus>
+	<ButtonMax>max.png</ButtonMax>
+	<ButtonMaxFocus>max-focus.png</ButtonMaxFocus>
+	<ButtonMaxActive>restore.png</ButtonMaxActive>
+	<ButtonMaxActiveFocus>restore-focus.png</ButtonMaxActiveFocus>
+	<ButtonClose>close.png</ButtonClose>
+	<ButtonCloseFocus>close-focus.png</ButtonCloseFocus>
+	<DefaultIcon>menu.png</DefaultIcon>
+
+	<WindowStyle decorations="flat">
+		<Font align="left">Liberation Sans-9:bold</Font>
+		<Width>4</Width>
+		<Height>28</Height>
+		<Corner>5</Corner>
+		<Foreground>#6f7d8c</Foreground>
+		<!-- Inactive Aero glass: pale blue-white fading to cool gray. -->
+		<Background>#f5f9fd;#dce7f1</Background>
+		<Outline>#aebfce</Outline>
+		<Opacity>1.0</Opacity>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<!-- Active Aero glass: bright blue crown over a deeper base. -->
+			<Background>#6aa4d6;#245b8e</Background>
+			<Outline>#9bc7ea</Outline>
+			<Opacity>1.0</Opacity>
+		</Active>
+	</WindowStyle>
+
+	<!-- Dark translucent-looking taskbar. -->
+	<TrayStyle decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#e9f4fd</Foreground>
+		<Background>#3b4d5f;#121b24</Background>
+		<Outline>#0b1219</Outline>
+		<Opacity>1.0</Opacity>
+	</TrayStyle>
+
+	<!-- Glass tiles. The active state brightens toward Aero blue. -->
+	<TrayButtonStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#eef7ff</Foreground>
+		<Background>#526a7f;#24313e</Background>
+		<Outline>#72899d</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#8bbce5;#3c6d99</Background>
+			<Outline>#c5e3fb</Outline>
+		</Active>
+	</TrayButtonStyle>
+
+	<ClockStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#eaf4fd</Foreground>
+		<Background>#2f3f4e;#141d26</Background>
+	</ClockStyle>
+
+	<TaskListStyle list="desktop" group="true" decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#dbe8f4</Foreground>
+		<Background>#3a4c5e;#1a2530</Background>
+		<Outline>#53687b</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#7fb2e0;#3d6d9a</Background>
+			<Outline>#b4d8f5</Outline>
+		</Active>
+		<Minimized>
+			<Foreground>#8ea0b2</Foreground>
+			<Background>#1b2530</Background>
+			<Outline>#3c4d5d</Outline>
+		</Minimized>
+	</TaskListStyle>
+
+	<PagerStyle>
+		<Font>Liberation Sans-8</Font>
+		<Foreground>#6f8397</Foreground>
+		<Background>#1b2530</Background>
+		<Outline>#4b5f72</Outline>
+		<Text>#dfeaf4</Text>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<!-- Solid on purpose: JWM ignores gradients on the pager's active
+			     background and falls back to its built-in #004488 accent. -->
+			<Background>#5f92c2</Background>
+		</Active>
+	</PagerStyle>
+
+	<!-- Light Aero start-menu panel with a pale blue selection. -->
+	<MenuStyle decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#1f3244</Foreground>
+		<Background>#fdfefe;#eaf2f9</Background>
+		<Outline>#8fa9bf</Outline>
+		<Active>
+			<Foreground>#123a5a</Foreground>
+			<Background>#d8ecfb;#a8d3f3</Background>
+		</Active>
+		<Opacity>1.0</Opacity>
+	</MenuStyle>
+
+	<PopupStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#24384a</Foreground>
+		<Background>#f7fbff</Background>
+		<Outline>#9db8cf</Outline>
+	</PopupStyle>
+
+</JWM>

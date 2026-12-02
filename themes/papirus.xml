@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<JWM>
+
+	<!-- Papirus: a clean light theme with a dark taskbar, designed to pair
+	     with the Papirus icon theme (the default "Papirus" variant: light
+	     application icons, dark panel icons). Light porcelain window chrome,
+	     Papirus blue accents on focused windows and selections, and a
+	     charcoal taskbar. Title buttons live in ~/.config/jwm/icons/papirus/
+	     (SVG sources in src/). macOS-style traffic lights on the left, menu
+	     button on the right. -->
+
+	<TitleButtonOrder>ximtw</TitleButtonOrder>
+
+	<!-- Resolved through the IconPath added in jwmrc. -->
+	<ButtonMenu>menu.png</ButtonMenu>
+	<ButtonMenuFocus>menu-focus.png</ButtonMenuFocus>
+	<ButtonMin>min.png</ButtonMin>
+	<ButtonMinFocus>min-focus.png</ButtonMinFocus>
+	<ButtonMax>max.png</ButtonMax>
+	<ButtonMaxFocus>max-focus.png</ButtonMaxFocus>
+	<ButtonMaxActive>restore.png</ButtonMaxActive>
+	<ButtonMaxActiveFocus>restore-focus.png</ButtonMaxActiveFocus>
+	<ButtonClose>close.png</ButtonClose>
+	<ButtonCloseFocus>close-focus.png</ButtonCloseFocus>
+	<DefaultIcon>menu.png</DefaultIcon>
+
+	<WindowStyle decorations="flat">
+		<Font align="left">Liberation Sans-10:bold</Font>
+		<Width>3</Width>
+		<Height>26</Height>
+		<Corner>4</Corner>
+		<Foreground>#5c6370</Foreground>
+		<Background>#f5f6f7;#e7eaee</Background>
+		<Outline>#cfd6de</Outline>
+		<Opacity>1.0</Opacity>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#5294e2;#3e75c4</Background>
+			<Outline>#2f63b0</Outline>
+			<Opacity>1.0</Opacity>
+		</Active>
+	</WindowStyle>
+
+	<!-- Dark taskbar, matching Papirus' dark-panel treatment. Keep tray
+	     element backgrounds/outlines aligned so the bar reads as one piece. -->
+	<TrayStyle decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#d3dae3</Foreground>
+		<Background>#404552</Background>
+		<Outline>#2b2f39</Outline>
+		<Opacity>1.0</Opacity>
+	</TrayStyle>
+
+	<TrayButtonStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#d3dae3</Foreground>
+		<Background>#404552</Background>
+		<Outline>#404552</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#5294e2</Background>
+			<Outline>#5294e2</Outline>
+		</Active>
+	</TrayButtonStyle>
+
+	<ClockStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#d3dae3</Foreground>
+		<Background>#404552</Background>
+	</ClockStyle>
+
+	<TaskListStyle list="desktop" group="true" decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#d3dae3</Foreground>
+		<Background>#404552</Background>
+		<Outline>#404552</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#5294e2</Background>
+			<Outline>#5294e2</Outline>
+		</Active>
+		<Minimized>
+			<Foreground>#9098a5</Foreground>
+			<Background>#404552</Background>
+			<Outline>#404552</Outline>
+		</Minimized>
+	</TaskListStyle>
+
+	<PagerStyle>
+		<Font>Liberation Sans-8</Font>
+		<Foreground>#7c818c</Foreground>
+		<Background>#404552</Background>
+		<Outline>#404552</Outline>
+		<Text>#d3dae3</Text>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<!-- Solid on purpose: JWM ignores gradients on the pager's active
+			     background and falls back to its built-in #004488 accent. -->
+			<Background>#5294e2</Background>
+		</Active>
+	</PagerStyle>
+
+	<MenuStyle decorations="flat">
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#2f343f</Foreground>
+		<Background>#fbfcfd</Background>
+		<Outline>#cfd6de</Outline>
+		<Active>
+			<Foreground>#ffffff</Foreground>
+			<Background>#5294e2;#3e75c4</Background>
+		</Active>
+		<Opacity>1.0</Opacity>
+	</MenuStyle>
+
+	<PopupStyle>
+		<Font>Liberation Sans-9</Font>
+		<Foreground>#2f343f</Foreground>
+		<Background>#f7f8fa</Background>
+		<Outline>#cfd6de</Outline>
+	</PopupStyle>
+
+</JWM>

@@ -10,7 +10,7 @@ it works for any user without editing after cloning.
 |---|---|
 | `jwmrc` | `~/.jwmrc` |
 | `themes/*.xml` | `~/.config/jwm/themes/` |
-| `icons/monolith/`, `icons/porcelain/`, `icons/xp/`, `icons/win9x/` (PNG + SVG sources) | `~/.config/jwm/icons/` |
+| `icons/aero/`, `icons/monolith/`, `icons/papirus/`, `icons/porcelain/`, `icons/xp/`, `icons/win9x/` (PNG + SVG sources) | `~/.config/jwm/icons/` |
 | `assets/wallpaper.jpg` | `~/.config/jwm/wallpaper.jpg` |
 | `extras/jwm-autostart.sh` | `~/.local/bin/jwm-autostart.sh` |
 | `extras/screenshot-tool.sh` | `~/.local/bin/screenshot-tool.sh` |
@@ -71,7 +71,7 @@ cd ~/jwm-config && git pull && ./install.sh && jwm -restart
 
 ## Themes
 
-Four themes ship with this config:
+Six themes ship with this config:
 
 - `win9x.xml` (default): Windows 9x look — silver `#c0c0c0` chrome, beveled
   "motif" edges, a deep-purple-to-orchid active title bar (`#2d005c:#8e44ad`),
@@ -85,6 +85,16 @@ Four themes ship with this config:
 - `porcelain.xml`: clean light theme with porcelain-white chrome, a calm blue
   gradient on focused title bars and selections, rounded 5px window corners,
   gently raised tray/task buttons, and warm ivory tooltips (`icons/porcelain/`).
+- `papirus.xml`: light theme designed to pair with the Papirus icon theme
+  (default `Papirus` variant: light app icons, dark panel icons). Light
+  porcelain window chrome with Papirus blue focused title bars and selections,
+  a dark charcoal taskbar, and macOS-style traffic-light title buttons on the
+  left (close, minimize, maximize) with the menu button on the right
+  (`icons/papirus/`).
+- `aero.xml`: Windows 7-inspired glass look — bright blue gradient title bars,
+  glossy 22x18 capsule title buttons, a dark gradient taskbar, pale-blue Aero
+  start-menu selection, and a glassy Start orb (`icons/aero/`). JWM has no
+  compositor blur, so the glass effect is gradient- and highlight-based.
 - `neutral-dark.xml`: slightly warmer blue-gray neutrals with shaded,
   glass-like buttons (`icons/xp/`).
 

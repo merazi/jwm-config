@@ -93,7 +93,9 @@
 		<Text>#56636f</Text>
 		<Active>
 			<Foreground>#ffffff</Foreground>
-			<Background>#4a7baa;#32628e</Background>
+			<!-- Solid on purpose: JWM ignores gradients on the pager's active
+			     background and falls back to its built-in #004488 accent. -->
+			<Background>#4a7baa</Background>
 		</Active>
 	</PagerStyle>
 
