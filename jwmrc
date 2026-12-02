@@ -47,7 +47,7 @@
 		<Dock/>
 		<Clock format="%-I:%M %p"/>
 		<Spacer width="2"/>
-		<TrayButton label="_">showdesktop</TrayButton>
+		<TrayButton icon="showdesktop.png">showdesktop</TrayButton>
 	</Tray>
 
 	<!-- Visual styles: theme-selector.sh rewrites the included file with the
